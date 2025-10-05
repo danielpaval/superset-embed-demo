@@ -69,19 +69,19 @@
 
     <script>
         supersetEmbeddedSdk.embedDashboard({
-            id: "unicode-test", // The ID of the dashboard you want to embed
+            id: "d1d8582c-8d79-48a3-8ba4-ce68e8b84ac5", // The (UU)ID of the dashboard you want to embed (i.e. not the name / code)
             supersetDomain: "http://localhost:8088/", // Your Superset instance URL
             mountPoint: document.getElementById("superset-container"), // The HTML element to mount the dashboard
-            fetchGuestToken: () => fetchGuestTokenFromBackend(), // Function to fetch guest token
+            fetchGuestToken: () => getGuestToken(), // Function to fetch guest token
             dashboardUiConfig: {
                 hideTitle: false,
                 hideChartControls: false,
                 hideTab: false,
             },
+            iframeSandboxExtras: ['allow-top-navigation', 'allow-popups-to-escape-sandbox'],
+            // referrerPolicy: "same-origin"
         });
-
-        // Example function to fetch guest token from your backend
-        async function fetchGuestTokenFromBackend() {
+        async function getGuestToken() {
             // Replace this with your actual backend endpoint
             const response = await fetch('/api/superset/guest-token');
             const data = await response.json();

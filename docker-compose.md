@@ -1,1 +1,0 @@
-Docker setup for this project was based on https://github.com/apache/superset/blob/master/docker-compose-image-tag.yml
