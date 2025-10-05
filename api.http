@@ -1,0 +1,64 @@
+### Login to Superset directly
+
+# The 'provider' attribute specifies the authentication method/backend to use:
+# - "db" : Database authentication (default) - uses Superset's internal user database
+# - "ldap" : LDAP authentication - for enterprise LDAP/Active Directory integration
+# - "oauth" : OAuth authentication - for OAuth providers (Google, GitHub, etc.)
+# - "openid" : OpenID Connect authentication
+# - "remote_user" : Remote user authentication - for proxy-based auth
+#
+# The 'refresh' attribute (boolean) determines whether to return a refresh token
+# along with the access token for long-lived sessions
+
+POST http://localhost:8088/api/v1/security/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin",
+  "provider": "db",
+  "refresh": true
+}
+
+> {%
+    client.global.set("ACCESS_TOKEN", response.body.access_token);
+%}
+
+### Get Guest Token from Superset directly
+
+# This endpoint creates a guest token for embedding dashboards
+# You need to be authenticated first (use the access_token from the login response)
+#
+# The request body requires:
+# - user: Guest user information (username, firstName, lastName)
+# - resources: Which resources (dashboards) the guest can access
+# - rls: Row Level Security rules (optional, can be empty array)
+#
+# Replace {ACCESS_TOKEN} with the access_token from the login response above
+# Replace {DASHBOARD_ID} with your actual dashboard ID (e.g., "1", "abc-123", etc.)
+
+POST http://localhost:8088/api/v1/security/guest_token
+Content-Type: application/json
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+{
+  "user": {
+    "username": "guest",
+    "firstName": "Guest",
+    "lastName": "User"
+  },
+  "resources": [
+    {
+      "type": "dashboard",
+      "id": "unicode-test"
+    }
+  ],
+  "rls": []
+}
+
+### Get Guest Token from our backend (simplified)
+
+# This endpoint in our Spring Boot app handles the authentication flow automatically
+# It will login to Superset, get an access token, then fetch the guest token
+
+GET http://localhost:8080/api/superset/guest-token

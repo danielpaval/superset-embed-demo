@@ -1,0 +1,3 @@
+- Always use ; on Windows terminals to separate commands
+- Prefix the Gradle wrapper with .\
+- Custom application properties should start with an `application.` prefix

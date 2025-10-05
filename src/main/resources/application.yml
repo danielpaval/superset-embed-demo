@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: superset-embed-demo
+
+superset:
+  domain: http://localhost:8088
+  username: admin
+  password: admin
+  dashboard-id: unicode-test
+
