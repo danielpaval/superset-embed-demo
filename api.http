@@ -24,10 +24,20 @@ Content-Type: application/json
     client.global.set("ACCESS_TOKEN", response.body.access_token);
 %}
 
+### Get CSRF Token from Superset
+
+GET http://localhost:8088/api/v1/security/csrf_token/
+Authorization: Bearer {{ACCESS_TOKEN}}
+
+> {%
+    client.global.set("CSRF_TOKEN", response.body.result);
+%}
+
 ### Get Guest Token from Superset directly
 
 # This endpoint creates a guest token for embedding dashboards
 # You need to be authenticated first (use the access_token from the login response)
+# You also need a CSRF token for POST requests
 #
 # The request body requires:
 # - user: Guest user information (username, firstName, lastName)
@@ -37,9 +47,11 @@ Content-Type: application/json
 # Replace {ACCESS_TOKEN} with the access_token from the login response above
 # Replace {DASHBOARD_ID} with your actual dashboard ID (e.g., "1", "abc-123", etc.)
 
-POST http://localhost:8088/api/v1/security/guest_token
+POST http://localhost:8088/api/v1/security/guest_token/
 Content-Type: application/json
 Authorization: Bearer {{ACCESS_TOKEN}}
+X-CSRFToken: {{CSRF_TOKEN}}
+Referer: http://localhost:8088
 
 {
   "user": {

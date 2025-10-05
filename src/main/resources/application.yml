@@ -8,3 +8,7 @@ superset:
   password: admin
   dashboard-id: unicode-test
 
+logging:
+  level:
+    com.example.demo.service: DEBUG
+    com.example.demo.config.RestTemplateConfig: DEBUG

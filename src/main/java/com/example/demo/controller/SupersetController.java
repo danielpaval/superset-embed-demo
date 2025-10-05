@@ -17,7 +17,7 @@ public class SupersetController {
 
     @GetMapping("/guest-token")
     public ResponseEntity<GuestTokenResponse> getGuestToken() {
-        String token = supersetService.fetchGuestToken();
+        String token = supersetService.getGuestToken();
 
         GuestTokenResponse response = new GuestTokenResponse();
         response.setToken(token);
@@ -25,4 +25,3 @@ public class SupersetController {
         return ResponseEntity.ok(response);
     }
 }
-

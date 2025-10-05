@@ -2,6 +2,7 @@ package com.example.demo.dto;
 
 import lombok.Builder;
 import lombok.Data;
+
 import java.util.List;
 
 @Data
@@ -10,7 +11,7 @@ public class GuestTokenRequest {
 
     private User user;
 
-    private Resources resources;
+    private List<Resource> resources;
 
     private List<RlsRule> rls;
 
@@ -27,13 +28,8 @@ public class GuestTokenRequest {
 
     @Data
     @Builder
-    public static class Resources {
-        private List<Resource> dashboards;
-    }
-
-    @Data
-    @Builder
     public static class Resource {
+        private String type;
         private String id;
     }
 
