@@ -6,7 +6,7 @@ superset:
   domain: http://localhost:8088
   username: admin
   password: admin
-  dashboard-id: unicode-test
+  dashboard-id: d1d8582c-8d79-48a3-8ba4-ce68e8b84ac5
 
 logging:
   level:
